@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot name="thhub_visual">
+  <link name="thhub">
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="shadowhand_part">
+        <color rgba="0.58 0.84 0.63 1.0"/>
+      </material>
+    </visual>
+  </link>
+</robot>

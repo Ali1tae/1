@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la assets/union_ycb_unidex/006_mustard_bottle.urdf 2>/dev/null; ls assets/union_ycb_unidex/*.urdf 2>/dev/null; ls -la assets/union_ycb_unidex/urdf/006* 2>/dev/null)",
+      "Bash(ls assets/union_ycb_unidex/urdf/052* assets/union_ycb_unidex/urdf/054* assets/union_ycb_unidex/urdf/055* assets/union_ycb_unidex/urdf/056* assets/union_ycb_unidex/urdf/065* 2>/dev/null)",
+      "Bash(ls -la assets/union_ycb_unidex/*.urdf 2>/dev/null | head -20; echo \"---\"; ls -la assets/union_ycb_unidex/006* 2>/dev/null)",
+      "Bash(LD_LIBRARY_PATH=/mnt/data01/data_zzl/envs/demo-grasp/lib:$LD_LIBRARY_PATH python play_hand_only.py --num_envs 16 --headless 2>&1)",
+      "Bash(conda run:*)",
+      "Bash(conda info:*)",
+      "Bash(ls /mnt/data01/data_zzl/code/grasp/DemoGrasp/tasks/grasp_ref_*.pkl)",
+      "Bash(ls -d /mnt/data01/data_zzl/code/grasp/DemoGrasp/assets/*hand*/ /mnt/data01/data_zzl/code/grasp/DemoGrasp/assets/*grip*/ 2>/dev/null)",
+      "Bash(ls -d /mnt/data01/data_zzl/code/grasp/DemoGrasp/assets/*/ 2>/dev/null | head -20)"
+    ]
+  }
+}

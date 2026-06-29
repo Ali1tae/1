@@ -1,0 +1,47 @@
+# 配置claude
+export ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"
+export ANTHROPIC_AUTH_TOKEN="sk-cf308ecb6d7b401b98c5edbe79e98d4f" 
+export ANTHROPIC_API_KEY="sk-cf308ecb6d7b401b98c5edbe79e98d4f"  
+export ANTHROPIC_MODEL="deepseek-chat"
+claude
+
+#X11 接口转发
+export DISPLAY=localhost:10.0
+
+xclock
+
+#缺少文件
+export LD_LIBRARY_PATH=/mnt/data01/data_zzl/envs/demo-grasp/lib:$LD_LIBRARY_PATH
+
+#训练模型
+
+
+#验证模型
+CUDA_VISIBLE_DEVICES=1 python -u new_RotRL/train_tilted_hand_only.py \
+  train=PPOOneStep hand=shadow_simple num_envs=7000 headless=True \
+  checkpoint=runs_ppo/hand_only_grasp_2026-06-05_14-52-57/model_3200.pt \
+  '+tilt_angles=[15]' \
+  '+tilt_sampling=random' \
+  '+tilt_include_observation=true' \
+  '+tilt_pointcloud_frame=table' \
+  task.env.asset.multiObjectList="union_ycb_unidex/union_ycb_debugset.yaml" \
+  task.env.observationType="eefpose+objinitpose+objpcl" \
+  task.env.enablePointCloud=True \
+  train.params.is_vision=True
+
+
+  #多角度的残差学习
+CUDA_VISIBLE_DEVICES=2 python -u new_RotRL/train_tilted_hand_only_reslearn.py \
+  train=PPOOneStep hand=shadow_simple num_envs=7000 headless=True \
+  '+residual_checkpoint=runs_ppo/residual_tilted_hand_only_grasp_2026-06-07_13-39-33/model_1800.pt' \
+  '+residual_mode=hybrid' \
+  '+tilt_angles=[15,30,45]' \
+  '+tilt_modulation_max_angle=15' \
+  '+tilt_balanced_updates=true' \
+  '+tilt_include_observation=true' \
+  '+tilt_pointcloud_frame=table' \
+  '+resume=true' \
+  task.env.asset.multiObjectList="union_ycb_unidex/union_ycb_debugset.yaml" \
+  task.env.observationType="eefpose+objinitpose+objpcl" \
+  task.env.enablePointCloud=True \
+  train.params.is_vision=True 

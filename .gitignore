@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+
+# Archives
+*.zip
+
+# Project-specific
+ckpt/
+runs_ppo/
+
+# Collected datasets (LeRobot format, can be very large)
+data/datasets/
+
+# Assets (large files from Google Drive, tracked separately)
+assets/
+
+# Project website (unrelated to running code)
+docs/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Debug / temp
+*.tmp

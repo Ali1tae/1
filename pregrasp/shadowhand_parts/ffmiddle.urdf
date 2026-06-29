@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot name="ffmiddle_visual">
+  <link name="ffmiddle">
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="1.5707963267948966 -0.0 0.0"/>
+      <geometry>
+        <mesh filename="/mnt/data01/data_zzl/code/grasp/DemoGrasp/assets/urdf/sr_grasp_description/meshes/F2.obj" scale="0.1 0.1 0.1"/>
+      </geometry>
+      <material name="shadowhand_part">
+        <color rgba="0.58 0.84 0.63 1.0"/>
+      </material>
+    </visual>
+  </link>
+</robot>

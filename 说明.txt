@@ -1,0 +1,22 @@
+# 配置claude
+export ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"
+export ANTHROPIC_AUTH_TOKEN="sk-cf308ecb6d7b401b98c5edbe79e98d4f" 
+export ANTHROPIC_API_KEY="sk-cf308ecb6d7b401b98c5edbe79e98d4f"  
+export ANTHROPIC_MODEL="deepseek-chat"
+claude
+
+#X11 接口转发
+export DISPLAY=localhost:10.0
+
+xclock
+
+#缺少文件
+export LD_LIBRARY_PATH=/mnt/data01/data_zzl/envs/demo-grasp/lib:$LD_LIBRARY_PATH
+
+
+#轨迹演示代码运行指令
+  # 最简单：Inspire 手，16 个环境，看 example 物体                                                                                                                                                                                                   
+ CUDA_VISIBLE_DEVICES=0 python play_traj.py num_envs=16 task.env.asset.multiObjectList="union_ycb_unidex/example.yaml"                                                                                                                                                     
+                                                                                                                                                                                                                                                     
+# 只有手
+python play_hand_only.py --hand shadow_simple --num_envs 16                                                                                                                                                                                                                                   
